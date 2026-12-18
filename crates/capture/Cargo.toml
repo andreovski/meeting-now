@@ -1,0 +1,13 @@
+[package]
+name = "meeting-capture"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Captura de microfone, áudio do sistema e prints de tela (macOS e Windows)"
+
+[dependencies]
+meeting-core = { path = "../core" }
+cpal = "0.18"
+xcap = "0.8"
+thiserror.workspace = true
+log.workspace = true

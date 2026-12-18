@@ -1,0 +1,19 @@
+[package]
+name = "meeting-spike"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Fase 0: grava, transcreve e gera o relatório pelo terminal, sem interface"
+
+[[bin]]
+name = "meeting-spike"
+path = "src/main.rs"
+
+[dependencies]
+meeting-core = { path = "../core" }
+meeting-capture = { path = "../capture" }
+meeting-transcribe = { path = "../transcribe" }
+hound = "3.5"
+
+[features]
+metal = ["meeting-transcribe/metal"]
