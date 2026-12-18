@@ -1,0 +1,28 @@
+[package]
+name = "meeting-now"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Meeting Now: grava reuniões e gera relatórios com o Claude Code local"
+
+[lib]
+# O sufixo `_lib` evita conflito de nome com o binário no Windows (rust-lang/cargo#8519).
+name = "meeting_now_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+serde.workspace = true
+serde_json.workspace = true
+log.workspace = true
+meeting-core = { path = "../crates/core" }
+meeting-capture = { path = "../crates/capture" }
+meeting-transcribe = { path = "../crates/transcribe" }
+
+[features]
+# No Mac com Apple Silicon: `pnpm tauri dev --features metal` usa a GPU no Whisper.
+metal = ["meeting-transcribe/metal"]

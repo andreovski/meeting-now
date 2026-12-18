@@ -1,0 +1,19 @@
+[package]
+name = "meeting-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Núcleo do Meeting Now: sessão em disco, modos de relatório e chamada ao Claude Code headless"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+chrono.workspace = true
+log.workspace = true
+hound = "3.5"
+image = { version = "0.25", default-features = false, features = ["png"] }
+which = "7"
+
+[dev-dependencies]
+tempfile = "3"
